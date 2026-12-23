@@ -25,15 +25,17 @@ button{cursor:pointer}
 .pant p{margin:0;font-size:18px;line-height:1.45;color:var(--suave)}
 .hueco{flex:1}
 label{font-size:16px;color:var(--suave);display:block}
-input.linea{width:100%;height:60px;border:0;border-bottom:2px solid var(--borde);background:transparent;font-size:26px;font-weight:600;padding:0;border-radius:0}
+input.linea{width:100%;height:60px;border:0;border-bottom:2px solid var(--linea);background:transparent;font-size:26px;font-weight:600;padding:0;border-radius:0}
 input.linea:focus-visible{outline:0;border-bottom-color:var(--oro);box-shadow:0 2px 0 var(--oro)}
 textarea{width:100%;height:150px;resize:none;border:2px solid var(--borde);border-radius:20px;background:var(--verde);font-size:20px;font-weight:600;line-height:1.35;padding:16px 18px}
 .btn{min-height:64px;width:100%;border:0;border-radius:32px;background:var(--oro);color:var(--verde);font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:22px;font-weight:800;padding:8px 20px}
 .btn:disabled{opacity:.55;cursor:default}
 .link{min-height:48px;width:100%;border:0;background:none;color:var(--oro);font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .aviso{color:#FFD9A0!important;min-height:1.4em;font-size:16px!important}
-.op{display:flex;align-items:center;gap:18px;width:100%;min-height:78px;border:2px solid var(--borde);border-radius:20px;padding:10px 22px;background:transparent;text-align:left;font-size:22px;font-weight:600;line-height:1.2}
-.op b{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:26px;width:24px;flex-shrink:0}
+.op{display:flex;align-items:center;gap:16px;width:100%;min-height:76px;border:2px solid var(--linea);border-radius:24px;padding:10px 16px;background:var(--hondo);text-align:left;font-size:22px;font-weight:600;line-height:1.2}
+.op b{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:22px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#0E3B26;background:#FFF8EC}
+.op:nth-child(1) b{background:#C8283A;color:#FFF8EC}.op:nth-child(2) b{background:#F2C14E}.op:nth-child(4) b{background:#5CCB85}
+.op.elegida b{background:var(--verde)!important;color:var(--oro)!important}
 .op.elegida{background:var(--oro);border-color:var(--oro);color:var(--verde)}
 .op:disabled{cursor:default}
 .op:disabled:not(.elegida){opacity:.45}
@@ -49,10 +51,44 @@ textarea{width:100%;height:150px;resize:none;border:2px solid var(--borde);borde
 .foto img{width:100%;height:100%;object-fit:contain;display:block}
 .grande{font-weight:800;font-size:88px;line-height:1;color:var(--oro)}
 
+#celu .copos,#celu .vuelo,#celu .guirnalda{position:absolute;left:0;pointer-events:none;z-index:-1}
+#celu .copos{top:-900px;animation:cae 40s linear infinite}
+@keyframes cae{to{transform:translateY(900px)}}
+#celu .guirnalda{top:0;width:100%;height:46px;z-index:0}
+#celu .vuelo{top:63%;width:280px;transform:translateX(-340px);animation:pasa 26s linear infinite}
+#celu .vuelo svg{width:280px;height:auto;display:block;overflow:visible}
+#celu.quieto .vuelo{display:none}
+@keyframes pasa{0%{transform:translate(-340px,30px)}60%,100%{transform:translate(620px,-14px)}}
+.pant{padding-top:max(76px,calc(env(safe-area-inset-top) + 60px))}
+.medio{align-items:center;text-align:center}
+.medio>.btn,.medio>.link,.medio>.tarjeta{align-self:stretch}
+.adorno-c{display:flex;flex-direction:column;align-items:center;margin-top:-76px;transform-origin:50% 0;animation:mece 3.4s ease-in-out infinite alternate}
+.adorno-c i{width:3px;height:112px;background:var(--oro)}
+.adorno-c em{width:34px;height:16px;background:var(--oro);border-radius:5px 5px 0 0}
+.adorno-c .bola{width:168px;height:168px;font-size:76px;box-shadow:inset -14px -16px 0 rgba(0,0,0,.1)}
+@keyframes mece{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.tarjeta{background:var(--hondo);border-radius:24px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.tarjeta input.linea{height:52px}
+.barra{height:8px;border-radius:4px;background:var(--hondo);overflow:hidden}
+.barra span{display:block;height:100%;background:var(--oro);border-radius:4px;transition:width .25s linear}
+
 /* ---------- Tele ---------- */
 #tele{position:fixed;inset:0;overflow:hidden;background:var(--verde)}
-#escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;isolation:isolate}
-#escena .fondo{position:absolute;inset:0;z-index:-1;overflow:hidden}
+#escena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;isolation:isolate}
+#escena .fondo{position:absolute;inset:0;z-index:-1}
+.suelo{position:absolute;left:-1920px;top:1080px;width:5760px;height:1200px;background:#092A1A}
+.luna{position:absolute;left:1500px;top:440px;width:190px;height:190px;border-radius:50%;background:#F6E3AE;box-shadow:0 0 90px 10px rgba(246,227,174,.22)}
+.noel{position:absolute;left:0;top:400px;width:760px;transform:translateX(-1300px);animation:vuela 34s linear infinite}
+.noel svg{display:block;overflow:visible;animation:hamaca 2.6s ease-in-out infinite alternate}
+@keyframes vuela{0%{transform:translate(-1300px,120px)}35%{transform:translate(560px,-10px)}70%,100%{transform:translate(2500px,-150px)}}
+@keyframes hamaca{from{transform:translateY(-12px) rotate(-1.5deg)}to{transform:translateY(12px) rotate(1.5deg)}}
+.otra .noel{opacity:.3}
+.otra .luna,.juego .noel,.juego .luna{display:none}
+.col{position:absolute;top:-600px;display:flex;flex-direction:column;align-items:center;width:160px;transform-origin:50% 0;animation:pendulo 5s ease-in-out infinite alternate}
+.col i{width:3px;background:var(--oro)}
+@keyframes pendulo{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+.luz{animation:titila 1.8s ease-in-out infinite alternate}
+@keyframes titila{from{opacity:.35}to{opacity:1}}
 .nieve{animation:nieva 45s linear infinite}
 @keyframes nieva{to{transform:translateY(1080px)}}
 .tv{position:absolute;inset:0;padding:88px 112px;display:flex;flex-direction:column;justify-content:space-between}
@@ -89,13 +125,13 @@ textarea{width:100%;height:150px;resize:none;border:2px solid var(--borde);borde
 .pasos b{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:52px;color:var(--oro);width:40px}
 #pleno{position:absolute;right:24px;bottom:24px;z-index:5;border:2px solid var(--borde);background:var(--hondo);border-radius:28px;font-size:22px;font-weight:600;padding:12px 22px}
 .sincon{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9;background:var(--rojo);border-radius:20px;padding:8px 18px;font-size:16px;font-weight:600;white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.nieve,.adorno{animation:none}.adorno,.adorno *{transition:none}}
+@media (prefers-reduced-motion:reduce){.nieve,.adorno,#celu .copos,#celu .vuelo,.adorno-c,.noel,.noel svg,.col,.luz{animation:none}.noel{transform:translate(20px,20px)}.adorno,.adorno *{transition:none}}
 </style>
 </head>
 <body>
 <div class="sincon" id="sincon" hidden>Reconectando…</div>
-<main id="celu" hidden><div class="fondo" aria-hidden="true"><svg viewBox="0 0 390 130"><path d="M26 40L40 78H11zM26 60L47 103H5zM26 83L53 130H-2zM76 34L92 74H61zM76 55L99 101H54zM76 80L106 130H46zM109 21L127 67H92zM109 45L135 97H84zM109 73L143 130H75zM180 51L193 84H168zM180 69L199 106H162zM180 89L205 130H156zM212 39L226 77H197zM212 59L233 103H190zM212 83L240 130H183zM267 3L288 56H247zM267 31L297 92H237zM267 64L307 130H228zM316 11L335 61H297zM316 37L344 94H288zM316 68L353 130H279zM355 21L373 67H338zM355 45L381 97H330zM355 73L389 130H322z" fill="#0C3421"/><path d="M25 83L33 103H18zM25 93L36 116H14zM25 105L40 130H11zM53 86L60 105H46zM53 96L63 117H42zM53 107L66 130H39zM76 88L83 106H70zM76 97L86 117H66zM76 108L89 130H63zM108 55L120 87H96zM108 72L126 108H90zM108 91L131 130H85zM145 68L155 94H135zM145 82L160 111H131zM145 98L165 130H126zM179 75L188 98H170zM179 87L192 113H166zM179 101L196 130H162zM218 84L225 103H210zM218 94L229 116H207zM218 106L232 130H203zM239 88L245 106H232zM239 97L249 117H229zM239 108L252 130H225zM272 90L278 107H265zM272 99L281 118H262zM272 109L284 130H259zM317 76L325 99H308zM317 88L329 114H304zM317 102L333 130H300zM334 77L342 99H325zM334 89L346 114H321zM334 103L350 130H317zM383 82L391 102H376zM383 92L395 116H372zM383 105L398 130H368z" fill="#092A1A"/></svg></div><div id="pc"><div class="pant"><h1 class="t" style="font-size:46px">Trivia Navideña</h1><p id="carga" role="status">Conectando…</p></div></div></main>
-<main id="tele" hidden><div id="escena"><div class="fondo" aria-hidden="true"><div class="nieve" style="position: absolute; left: 0; top: -1080px"><svg width="1920" height="2160" viewBox="0 0 1920 2160" fill="#FFF8EC" style="display: block"><g><circle cx="1275" cy="523" r="3" fill-opacity="0.4"/><circle cx="1723" cy="59" r="4" fill-opacity="0.18"/><circle cx="1329" cy="106" r="3" fill-opacity="0.18"/><circle cx="761" cy="960" r="3" fill-opacity="0.28"/><circle cx="1113" cy="208" r="5" fill-opacity="0.18"/><circle cx="26" cy="443" r="4" fill-opacity="0.28"/><circle cx="372" cy="797" r="3" fill-opacity="0.18"/><circle cx="284" cy="911" r="3" fill-opacity="0.18"/><circle cx="3" cy="10" r="3" fill-opacity="0.18"/><circle cx="339" cy="340" r="3" fill-opacity="0.28"/><circle cx="407" cy="419" r="3" fill-opacity="0.4"/><circle cx="403" cy="784" r="3" fill-opacity="0.18"/><circle cx="739" cy="849" r="3" fill-opacity="0.18"/><circle cx="540" cy="133" r="3" fill-opacity="0.28"/><circle cx="1674" cy="6" r="5" fill-opacity="0.4"/><circle cx="1449" cy="692" r="2" fill-opacity="0.28"/><circle cx="727" cy="626" r="4" fill-opacity="0.4"/><circle cx="646" cy="378" r="4" fill-opacity="0.28"/><circle cx="1443" cy="360" r="2" fill-opacity="0.28"/><circle cx="46" cy="732" r="4" fill-opacity="0.18"/><circle cx="1124" cy="857" r="3" fill-opacity="0.28"/><circle cx="1184" cy="18" r="4" fill-opacity="0.18"/><circle cx="1449" cy="370" r="5" fill-opacity="0.18"/><circle cx="243" cy="503" r="4" fill-opacity="0.28"/><circle cx="1049" cy="726" r="5" fill-opacity="0.28"/><circle cx="1588" cy="947" r="2" fill-opacity="0.4"/><circle cx="1532" cy="752" r="3" fill-opacity="0.18"/><circle cx="886" cy="186" r="3" fill-opacity="0.28"/><circle cx="1050" cy="742" r="3" fill-opacity="0.28"/><circle cx="564" cy="188" r="3" fill-opacity="0.4"/><circle cx="648" cy="627" r="3" fill-opacity="0.18"/><circle cx="1283" cy="304" r="3" fill-opacity="0.28"/><circle cx="330" cy="99" r="2" fill-opacity="0.4"/><circle cx="1092" cy="831" r="2" fill-opacity="0.18"/><circle cx="1516" cy="704" r="3" fill-opacity="0.28"/><circle cx="1333" cy="863" r="3" fill-opacity="0.18"/><circle cx="1876" cy="67" r="4" fill-opacity="0.28"/><circle cx="1717" cy="424" r="3" fill-opacity="0.4"/><circle cx="1155" cy="271" r="4" fill-opacity="0.18"/><circle cx="345" cy="889" r="3" fill-opacity="0.18"/><circle cx="120" cy="861" r="3" fill-opacity="0.18"/><circle cx="928" cy="346" r="5" fill-opacity="0.28"/><circle cx="999" cy="650" r="4" fill-opacity="0.28"/><circle cx="596" cy="962" r="4" fill-opacity="0.18"/><circle cx="230" cy="772" r="5" fill-opacity="0.18"/><circle cx="1284" cy="1022" r="3" fill-opacity="0.18"/></g><g transform="translate(0 1080)"><circle cx="1275" cy="523" r="3" fill-opacity="0.4"/><circle cx="1723" cy="59" r="4" fill-opacity="0.18"/><circle cx="1329" cy="106" r="3" fill-opacity="0.18"/><circle cx="761" cy="960" r="3" fill-opacity="0.28"/><circle cx="1113" cy="208" r="5" fill-opacity="0.18"/><circle cx="26" cy="443" r="4" fill-opacity="0.28"/><circle cx="372" cy="797" r="3" fill-opacity="0.18"/><circle cx="284" cy="911" r="3" fill-opacity="0.18"/><circle cx="3" cy="10" r="3" fill-opacity="0.18"/><circle cx="339" cy="340" r="3" fill-opacity="0.28"/><circle cx="407" cy="419" r="3" fill-opacity="0.4"/><circle cx="403" cy="784" r="3" fill-opacity="0.18"/><circle cx="739" cy="849" r="3" fill-opacity="0.18"/><circle cx="540" cy="133" r="3" fill-opacity="0.28"/><circle cx="1674" cy="6" r="5" fill-opacity="0.4"/><circle cx="1449" cy="692" r="2" fill-opacity="0.28"/><circle cx="727" cy="626" r="4" fill-opacity="0.4"/><circle cx="646" cy="378" r="4" fill-opacity="0.28"/><circle cx="1443" cy="360" r="2" fill-opacity="0.28"/><circle cx="46" cy="732" r="4" fill-opacity="0.18"/><circle cx="1124" cy="857" r="3" fill-opacity="0.28"/><circle cx="1184" cy="18" r="4" fill-opacity="0.18"/><circle cx="1449" cy="370" r="5" fill-opacity="0.18"/><circle cx="243" cy="503" r="4" fill-opacity="0.28"/><circle cx="1049" cy="726" r="5" fill-opacity="0.28"/><circle cx="1588" cy="947" r="2" fill-opacity="0.4"/><circle cx="1532" cy="752" r="3" fill-opacity="0.18"/><circle cx="886" cy="186" r="3" fill-opacity="0.28"/><circle cx="1050" cy="742" r="3" fill-opacity="0.28"/><circle cx="564" cy="188" r="3" fill-opacity="0.4"/><circle cx="648" cy="627" r="3" fill-opacity="0.18"/><circle cx="1283" cy="304" r="3" fill-opacity="0.28"/><circle cx="330" cy="99" r="2" fill-opacity="0.4"/><circle cx="1092" cy="831" r="2" fill-opacity="0.18"/><circle cx="1516" cy="704" r="3" fill-opacity="0.28"/><circle cx="1333" cy="863" r="3" fill-opacity="0.18"/><circle cx="1876" cy="67" r="4" fill-opacity="0.28"/><circle cx="1717" cy="424" r="3" fill-opacity="0.4"/><circle cx="1155" cy="271" r="4" fill-opacity="0.18"/><circle cx="345" cy="889" r="3" fill-opacity="0.18"/><circle cx="120" cy="861" r="3" fill-opacity="0.18"/><circle cx="928" cy="346" r="5" fill-opacity="0.28"/><circle cx="999" cy="650" r="4" fill-opacity="0.28"/><circle cx="596" cy="962" r="4" fill-opacity="0.18"/><circle cx="230" cy="772" r="5" fill-opacity="0.18"/><circle cx="1284" cy="1022" r="3" fill-opacity="0.18"/></g></svg></div><svg width="1920" height="230" viewBox="0 0 1920 230" style="position: absolute; left: 0; bottom: 0"><path d="M59 71L85 138H34zM59 106L97 182H22zM59 147L109 230H10zM176 60L204 131H149zM176 97L217 179H136zM176 141L229 230H124zM253 37L284 118H222zM253 80L298 172H208zM253 130L313 230H193zM418 91L441 149H396zM418 121L451 188H385zM418 158L461 230H375zM490 69L516 137H464zM490 105L528 182H452zM490 146L540 230H440zM619 5L655 99H583zM619 54L672 162H566zM619 113L689 230H549zM733 19L767 108H698zM733 65L782 167H683zM733 120L798 230H667zM823 36L855 118H792zM823 79L869 172H778zM823 129L883 230H763zM985 37L1016 118H954zM985 79L1031 172H939zM985 129L1045 230H925zM1089 46L1119 123H1060zM1089 87L1133 175H1046zM1089 134L1146 230H1032zM1156 33L1188 116H1125zM1156 77L1203 171H1110zM1156 128L1217 230H1095zM1305 26L1338 112H1272zM1305 71L1353 169H1257zM1305 124L1368 230H1242zM1380 66L1406 135H1353zM1380 102L1419 181H1341zM1380 145L1431 230H1329zM1523 16L1557 106H1488zM1523 63L1573 166H1473zM1523 119L1589 230H1457zM1663 29L1696 114H1631zM1663 73L1711 170H1616zM1663 126L1726 230H1601zM1779 30L1811 114H1747zM1779 74L1826 170H1732zM1779 126L1841 230H1717zM1884 57L1912 130H1856zM1884 95L1925 178H1843zM1884 140L1937 230H1830z" fill="#0C3421"/><path d="M62 146L76 182H49zM62 165L82 205H42zM62 187L88 230H36zM130 153L142 185H117zM130 170L148 207H112zM130 190L154 230H106zM188 156L200 187H176zM188 172L205 208H170zM188 191L211 230H165zM266 97L288 153H245zM266 126L297 190H235zM266 161L307 230H225zM358 120L376 166H340zM358 144L384 197H332zM358 173L392 230H324zM440 132L456 173H424zM440 153L463 201H417zM440 179L470 230H409zM536 149L549 183H523zM536 167L555 206H517zM536 188L561 230H511zM587 155L599 187H575zM587 172L605 208H570zM587 191L610 230H564zM669 160L680 189H657zM669 175L685 209H652zM669 193L691 230H647zM779 135L795 175H764zM779 156L802 201H757zM779 180L809 230H750zM821 137L837 176H806zM821 157L843 202H799zM821 181L850 230H793zM944 144L957 180H930zM944 163L964 204H923zM944 185L970 230H917zM1006 157L1018 188H994zM1006 173L1023 208H989zM1006 192L1028 230H983zM1088 137L1103 176H1073zM1088 157L1110 202H1066zM1088 181L1117 230H1059zM1169 139L1184 177H1155zM1169 159L1191 203H1148zM1169 183L1197 230H1141zM1247 129L1263 171H1231zM1247 151L1271 200H1223zM1247 177L1279 230H1216zM1324 103L1344 156H1303zM1324 131L1354 192H1294zM1324 164L1363 230H1285zM1379 152L1392 185H1366zM1379 169L1398 207H1361zM1379 189L1403 230H1355zM1479 100L1500 155H1459zM1479 129L1510 191H1449zM1479 162L1520 230H1439zM1581 149L1595 183H1568zM1581 166L1601 206H1562zM1581 188L1607 230H1556zM1651 124L1668 168H1634zM1651 147L1676 198H1626zM1651 175L1684 230H1618zM1710 104L1730 157H1689zM1710 132L1739 192H1680zM1710 165L1749 230H1671zM1818 138L1833 177H1803zM1818 158L1840 202H1796zM1818 182L1847 230H1790zM1893 152L1905 185H1880zM1893 169L1911 207H1874zM1893 190L1917 230H1869z" fill="#092A1A"/></svg></div><div id="pt"></div></div><button id="pleno" type="button">Pantalla completa</button></main>
+<main id="celu" hidden><div class="copos" id="copos" aria-hidden="true"></div><div class="vuelo" id="vuelo" aria-hidden="true"></div><div class="guirnalda" id="guirnalda" aria-hidden="true"></div><div class="fondo" aria-hidden="true"><svg viewBox="0 0 390 130"><path d="M26 40L40 78H11zM26 60L47 103H5zM26 83L53 130H-2zM76 34L92 74H61zM76 55L99 101H54zM76 80L106 130H46zM109 21L127 67H92zM109 45L135 97H84zM109 73L143 130H75zM180 51L193 84H168zM180 69L199 106H162zM180 89L205 130H156zM212 39L226 77H197zM212 59L233 103H190zM212 83L240 130H183zM267 3L288 56H247zM267 31L297 92H237zM267 64L307 130H228zM316 11L335 61H297zM316 37L344 94H288zM316 68L353 130H279zM355 21L373 67H338zM355 45L381 97H330zM355 73L389 130H322z" fill="#0C3421"/><path d="M25 83L33 103H18zM25 93L36 116H14zM25 105L40 130H11zM53 86L60 105H46zM53 96L63 117H42zM53 107L66 130H39zM76 88L83 106H70zM76 97L86 117H66zM76 108L89 130H63zM108 55L120 87H96zM108 72L126 108H90zM108 91L131 130H85zM145 68L155 94H135zM145 82L160 111H131zM145 98L165 130H126zM179 75L188 98H170zM179 87L192 113H166zM179 101L196 130H162zM218 84L225 103H210zM218 94L229 116H207zM218 106L232 130H203zM239 88L245 106H232zM239 97L249 117H229zM239 108L252 130H225zM272 90L278 107H265zM272 99L281 118H262zM272 109L284 130H259zM317 76L325 99H308zM317 88L329 114H304zM317 102L333 130H300zM334 77L342 99H325zM334 89L346 114H321zM334 103L350 130H317zM383 82L391 102H376zM383 92L395 116H372zM383 105L398 130H368z" fill="#092A1A"/></svg></div><div id="pc"><div class="pant medio"><div class="hueco"></div><h1 class="t" style="font-size:46px">Trivia Navideña</h1><p id="carga" role="status">Conectando…</p><div class="hueco"></div></div></div></main>
+<main id="tele" hidden><div id="escena"><div class="fondo" aria-hidden="true"><div class="suelo"></div><div class="luna"></div><div class="noel" id="noel"></div><div class="nieve" style="position: absolute; left: 0; top: -1080px"><svg width="1920" height="2160" viewBox="0 0 1920 2160" fill="#FFF8EC" style="display: block"><g><circle cx="1275" cy="523" r="3" fill-opacity="0.4"/><circle cx="1723" cy="59" r="4" fill-opacity="0.18"/><circle cx="1329" cy="106" r="3" fill-opacity="0.18"/><circle cx="761" cy="960" r="3" fill-opacity="0.28"/><circle cx="1113" cy="208" r="5" fill-opacity="0.18"/><circle cx="26" cy="443" r="4" fill-opacity="0.28"/><circle cx="372" cy="797" r="3" fill-opacity="0.18"/><circle cx="284" cy="911" r="3" fill-opacity="0.18"/><circle cx="3" cy="10" r="3" fill-opacity="0.18"/><circle cx="339" cy="340" r="3" fill-opacity="0.28"/><circle cx="407" cy="419" r="3" fill-opacity="0.4"/><circle cx="403" cy="784" r="3" fill-opacity="0.18"/><circle cx="739" cy="849" r="3" fill-opacity="0.18"/><circle cx="540" cy="133" r="3" fill-opacity="0.28"/><circle cx="1674" cy="6" r="5" fill-opacity="0.4"/><circle cx="1449" cy="692" r="2" fill-opacity="0.28"/><circle cx="727" cy="626" r="4" fill-opacity="0.4"/><circle cx="646" cy="378" r="4" fill-opacity="0.28"/><circle cx="1443" cy="360" r="2" fill-opacity="0.28"/><circle cx="46" cy="732" r="4" fill-opacity="0.18"/><circle cx="1124" cy="857" r="3" fill-opacity="0.28"/><circle cx="1184" cy="18" r="4" fill-opacity="0.18"/><circle cx="1449" cy="370" r="5" fill-opacity="0.18"/><circle cx="243" cy="503" r="4" fill-opacity="0.28"/><circle cx="1049" cy="726" r="5" fill-opacity="0.28"/><circle cx="1588" cy="947" r="2" fill-opacity="0.4"/><circle cx="1532" cy="752" r="3" fill-opacity="0.18"/><circle cx="886" cy="186" r="3" fill-opacity="0.28"/><circle cx="1050" cy="742" r="3" fill-opacity="0.28"/><circle cx="564" cy="188" r="3" fill-opacity="0.4"/><circle cx="648" cy="627" r="3" fill-opacity="0.18"/><circle cx="1283" cy="304" r="3" fill-opacity="0.28"/><circle cx="330" cy="99" r="2" fill-opacity="0.4"/><circle cx="1092" cy="831" r="2" fill-opacity="0.18"/><circle cx="1516" cy="704" r="3" fill-opacity="0.28"/><circle cx="1333" cy="863" r="3" fill-opacity="0.18"/><circle cx="1876" cy="67" r="4" fill-opacity="0.28"/><circle cx="1717" cy="424" r="3" fill-opacity="0.4"/><circle cx="1155" cy="271" r="4" fill-opacity="0.18"/><circle cx="345" cy="889" r="3" fill-opacity="0.18"/><circle cx="120" cy="861" r="3" fill-opacity="0.18"/><circle cx="928" cy="346" r="5" fill-opacity="0.28"/><circle cx="999" cy="650" r="4" fill-opacity="0.28"/><circle cx="596" cy="962" r="4" fill-opacity="0.18"/><circle cx="230" cy="772" r="5" fill-opacity="0.18"/><circle cx="1284" cy="1022" r="3" fill-opacity="0.18"/></g><g transform="translate(0 1080)"><circle cx="1275" cy="523" r="3" fill-opacity="0.4"/><circle cx="1723" cy="59" r="4" fill-opacity="0.18"/><circle cx="1329" cy="106" r="3" fill-opacity="0.18"/><circle cx="761" cy="960" r="3" fill-opacity="0.28"/><circle cx="1113" cy="208" r="5" fill-opacity="0.18"/><circle cx="26" cy="443" r="4" fill-opacity="0.28"/><circle cx="372" cy="797" r="3" fill-opacity="0.18"/><circle cx="284" cy="911" r="3" fill-opacity="0.18"/><circle cx="3" cy="10" r="3" fill-opacity="0.18"/><circle cx="339" cy="340" r="3" fill-opacity="0.28"/><circle cx="407" cy="419" r="3" fill-opacity="0.4"/><circle cx="403" cy="784" r="3" fill-opacity="0.18"/><circle cx="739" cy="849" r="3" fill-opacity="0.18"/><circle cx="540" cy="133" r="3" fill-opacity="0.28"/><circle cx="1674" cy="6" r="5" fill-opacity="0.4"/><circle cx="1449" cy="692" r="2" fill-opacity="0.28"/><circle cx="727" cy="626" r="4" fill-opacity="0.4"/><circle cx="646" cy="378" r="4" fill-opacity="0.28"/><circle cx="1443" cy="360" r="2" fill-opacity="0.28"/><circle cx="46" cy="732" r="4" fill-opacity="0.18"/><circle cx="1124" cy="857" r="3" fill-opacity="0.28"/><circle cx="1184" cy="18" r="4" fill-opacity="0.18"/><circle cx="1449" cy="370" r="5" fill-opacity="0.18"/><circle cx="243" cy="503" r="4" fill-opacity="0.28"/><circle cx="1049" cy="726" r="5" fill-opacity="0.28"/><circle cx="1588" cy="947" r="2" fill-opacity="0.4"/><circle cx="1532" cy="752" r="3" fill-opacity="0.18"/><circle cx="886" cy="186" r="3" fill-opacity="0.28"/><circle cx="1050" cy="742" r="3" fill-opacity="0.28"/><circle cx="564" cy="188" r="3" fill-opacity="0.4"/><circle cx="648" cy="627" r="3" fill-opacity="0.18"/><circle cx="1283" cy="304" r="3" fill-opacity="0.28"/><circle cx="330" cy="99" r="2" fill-opacity="0.4"/><circle cx="1092" cy="831" r="2" fill-opacity="0.18"/><circle cx="1516" cy="704" r="3" fill-opacity="0.28"/><circle cx="1333" cy="863" r="3" fill-opacity="0.18"/><circle cx="1876" cy="67" r="4" fill-opacity="0.28"/><circle cx="1717" cy="424" r="3" fill-opacity="0.4"/><circle cx="1155" cy="271" r="4" fill-opacity="0.18"/><circle cx="345" cy="889" r="3" fill-opacity="0.18"/><circle cx="120" cy="861" r="3" fill-opacity="0.18"/><circle cx="928" cy="346" r="5" fill-opacity="0.28"/><circle cx="999" cy="650" r="4" fill-opacity="0.28"/><circle cx="596" cy="962" r="4" fill-opacity="0.18"/><circle cx="230" cy="772" r="5" fill-opacity="0.18"/><circle cx="1284" cy="1022" r="3" fill-opacity="0.18"/></g></svg></div><svg width="1920" height="230" viewBox="0 0 1920 230" style="position: absolute; left: 0; bottom: 0"><path d="M59 71L85 138H34zM59 106L97 182H22zM59 147L109 230H10zM176 60L204 131H149zM176 97L217 179H136zM176 141L229 230H124zM253 37L284 118H222zM253 80L298 172H208zM253 130L313 230H193zM418 91L441 149H396zM418 121L451 188H385zM418 158L461 230H375zM490 69L516 137H464zM490 105L528 182H452zM490 146L540 230H440zM619 5L655 99H583zM619 54L672 162H566zM619 113L689 230H549zM733 19L767 108H698zM733 65L782 167H683zM733 120L798 230H667zM823 36L855 118H792zM823 79L869 172H778zM823 129L883 230H763zM985 37L1016 118H954zM985 79L1031 172H939zM985 129L1045 230H925zM1089 46L1119 123H1060zM1089 87L1133 175H1046zM1089 134L1146 230H1032zM1156 33L1188 116H1125zM1156 77L1203 171H1110zM1156 128L1217 230H1095zM1305 26L1338 112H1272zM1305 71L1353 169H1257zM1305 124L1368 230H1242zM1380 66L1406 135H1353zM1380 102L1419 181H1341zM1380 145L1431 230H1329zM1523 16L1557 106H1488zM1523 63L1573 166H1473zM1523 119L1589 230H1457zM1663 29L1696 114H1631zM1663 73L1711 170H1616zM1663 126L1726 230H1601zM1779 30L1811 114H1747zM1779 74L1826 170H1732zM1779 126L1841 230H1717zM1884 57L1912 130H1856zM1884 95L1925 178H1843zM1884 140L1937 230H1830z" fill="#0C3421"/><path d="M62 146L76 182H49zM62 165L82 205H42zM62 187L88 230H36zM130 153L142 185H117zM130 170L148 207H112zM130 190L154 230H106zM188 156L200 187H176zM188 172L205 208H170zM188 191L211 230H165zM266 97L288 153H245zM266 126L297 190H235zM266 161L307 230H225zM358 120L376 166H340zM358 144L384 197H332zM358 173L392 230H324zM440 132L456 173H424zM440 153L463 201H417zM440 179L470 230H409zM536 149L549 183H523zM536 167L555 206H517zM536 188L561 230H511zM587 155L599 187H575zM587 172L605 208H570zM587 191L610 230H564zM669 160L680 189H657zM669 175L685 209H652zM669 193L691 230H647zM779 135L795 175H764zM779 156L802 201H757zM779 180L809 230H750zM821 137L837 176H806zM821 157L843 202H799zM821 181L850 230H793zM944 144L957 180H930zM944 163L964 204H923zM944 185L970 230H917zM1006 157L1018 188H994zM1006 173L1023 208H989zM1006 192L1028 230H983zM1088 137L1103 176H1073zM1088 157L1110 202H1066zM1088 181L1117 230H1059zM1169 139L1184 177H1155zM1169 159L1191 203H1148zM1169 183L1197 230H1141zM1247 129L1263 171H1231zM1247 151L1271 200H1223zM1247 177L1279 230H1216zM1324 103L1344 156H1303zM1324 131L1354 192H1294zM1324 164L1363 230H1285zM1379 152L1392 185H1366zM1379 169L1398 207H1361zM1379 189L1403 230H1355zM1479 100L1500 155H1459zM1479 129L1510 191H1449zM1479 162L1520 230H1439zM1581 149L1595 183H1568zM1581 166L1601 206H1562zM1581 188L1607 230H1556zM1651 124L1668 168H1634zM1651 147L1676 198H1626zM1651 175L1684 230H1618zM1710 104L1730 157H1689zM1710 132L1739 192H1680zM1710 165L1749 230H1671zM1818 138L1833 177H1803zM1818 158L1840 202H1796zM1818 182L1847 230H1790zM1893 152L1905 185H1880zM1893 169L1911 207H1874zM1893 190L1917 230H1869z" fill="#092A1A"/></svg></div><div id="pt"></div></div><button id="pleno" type="button">Pantalla completa</button></main>
 <noscript>Para jugar, activá JavaScript en el navegador.</noscript>
 
 <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
@@ -149,7 +185,7 @@ function cambio() { if (listo && jugListo) (esTele ? pintarTele : pintarCelu)();
 let yo = '', mia = null, miaClave = '', enviando = false, form = null, tick = 0, clavePintada = '';
 
 function iniciarCelu() {
-  $('celu').hidden = false;
+  $('celu').hidden = false; decorar();
   yo = leer('trivia_id');
   if (!/^[\w-]{10,40}$/.test(yo)) { yo = db.ref('jugadores').push().key; guardar('trivia_id', yo); }
   if (location.hash === '#foto') form = { tipo: 'mensaje', texto: '', foto: '' };
@@ -179,14 +215,28 @@ function pintarCelu() {
   clavePintada = clave;
   clearInterval(tick);
   const p = form ? pantForm() : !soy ? pantIngreso() : pantJuego(soy);
+  $('celu').classList.toggle('quieto', !!form || (!!soy && !!estado.fase && estado.fase !== 'sala'));
   $('pc').replaceChildren(p);
 }
+
+function decorar() {
+  let c = '', l = '';
+  for (let i = 0; i < 26; i++) c += '<circle cx="' + (i * 137 % 470) + '" cy="' + (i * 211 % 900) + '" r="' + (1.4 + i % 3) + '" fill-opacity="' + [.18, .3, .42][i % 3] + '"/>';
+  $('copos').innerHTML = '<svg width="480" height="1800" fill="#FFF8EC" style="display:block"><g>' + c + '</g><g transform="translate(0 900)">' + c + '</g></svg>';
+  for (let i = 0; i < 10; i++) { const t = (i + .5) / 10; l += '<circle class="luz" style="animation-delay:-' + (i * .7 % 3.6).toFixed(1) + 's" cx="' + t * 390 + '" cy="' + (12 + 72 * t * (1 - t)).toFixed(1) + '" r="5" fill="' + ['#F2C14E', '#FF5A62', '#FFF8EC', '#5CCB85'][i % 4] + '"/>'; }
+  $('guirnalda').innerHTML = '<svg viewBox="0 0 390 46" preserveAspectRatio="xMidYMin slice" width="100%" height="46" fill="none"><path d="M0 6Q195 42 390 6" stroke="#F2C14E" stroke-width="2"/>' + l + '</svg>';
+  $('vuelo').innerHTML = trineo();
+}
+// El adorno de cada uno: el mismo color e inicial con que aparece en la tele
+const colgar = (dentro, c, tam) => el('div', { class: 'adorno-c', 'aria-hidden': 'true' }, el('i'), el('em'), el('div', { class: 'bola', style: 'background:' + c[0] + ';color:' + c[1] + (tam ? ';font-size:' + tam + 'px' : '') }, dentro));
+const inicial = (n) => (n.replace(/^(t[ií][oa]|abuel[oa]) +/i, '')[0] || '').toUpperCase();
+const miColor = () => COLOR[Math.max(0, Object.entries(jugadores).sort((a, b) => a[1].t - b[1].t).slice(-20).findIndex((x) => x[0] === yo)) % 3];
 
 function pantIngreso() {
   const aviso = el('p', { class: 'aviso', role: 'status' });
   const inp = el('input', { class: 'linea', id: 'nombre', maxlength: 14, autocomplete: 'off', autocapitalize: 'words', enterkeyhint: 'go', value: leer('trivia_nombre') });
   const btn = el('button', { class: 'btn', type: 'submit' }, 'Entrar');
-  return el('form', { class: 'pant', onsubmit: async (ev) => {
+  return el('form', { class: 'pant medio', onsubmit: async (ev) => {
     ev.preventDefault();
     const n = inp.value.trim().replace(/\s+/g, ' ');
     if (!n) { aviso.textContent = 'Escribí tu nombre para entrar.'; inp.focus(); return; }
@@ -195,8 +245,9 @@ function pantIngreso() {
     try { await db.ref('jugadores/' + yo).set({ n, t: TS }); guardar('trivia_nombre', n); despierto(); }
     catch (e) { aviso.textContent = 'No pudimos sumarte. Probá de nuevo.'; btn.disabled = false; }
   } },
-  estrella(36), el('h1', { class: 't', style: 'font-size:46px' }, 'Trivia Navideña'),
-  el('div', {}, el('label', { for: 'nombre' }, 'Tu nombre'), inp, aviso),
+  el('div', { style: 'margin-top:20px' }, estrella(56)), el('h1', { class: 't', style: 'font-size:54px;font-weight:800;line-height:.98' }, 'Trivia Navideña'),
+  el('p', {}, 'Poné tu nombre y sumate al juego'),
+  el('div', { class: 'tarjeta' }, el('label', { for: 'nombre' }, 'Tu nombre'), inp), aviso,
   el('div', { class: 'hueco' }), btn);
 }
 
@@ -210,42 +261,46 @@ function pantJuego(soy) {
   if ((f === 'pregunta' || f === 'espera') && estado.pregunta) return pantPregunta();
   if (f === 'respuesta') {
     const bien = mia && mia.o === estado.correcta;
-    return el('div', { class: 'pant' },
-      el('p', {}, estado.pregunta.texto),
+    return el('div', { class: 'pant medio' },
+      bien ? colgar('+' + ((r && r.u) || 0), COLOR[1], 58) : colgar(LETRAS[estado.correcta], COLOR[2]),
       el('h1', { class: 't' }, !mia ? 'No llegaste a responder' : bien ? '¡Correcto!' : 'Esta vez no'),
-      bien && r ? el('div', { class: 't grande' }, '+' + (r.u || 0)) : null,
-      el('p', {}, 'La respuesta era ', el('b', { style: 'color:var(--oro)' }, LETRAS[estado.correcta] + ', ' + estado.pregunta.op[estado.correcta])),
+      el('div', { class: 'tarjeta' }, el('p', { style: 'font-size:16px' }, 'La respuesta era'),
+        el('div', { style: 'font-size:22px;font-weight:600;color:var(--oro);line-height:1.25' }, LETRAS[estado.correcta] + '. ' + estado.pregunta.op[estado.correcta])),
       mia ? el('p', {}, 'Respondiste en ' + seg(Math.max(0, mia.t - estado.inicio)) + ' segundos') : null,
-      el('div', { class: 'hueco' }), el('p', { style: 'text-align:center' }, 'Mirá la tele'));
+      el('div', { class: 'hueco' }), el('p', {}, 'Mirá la tele'));
   }
   if (r && f !== 'sala') {
     const fin = f === 'campeon';
-    return el('div', { class: 'pant' }, el('p', {}, soy.n),
-      el('h1', { class: 't' }, fin && puesto === 0 ? '¡Ganaste la trivia!' : 'Vas en el puesto'.replace('Vas', fin ? 'Terminaste' : 'Vas')),
-      el('div', { class: 't grande' }, (puesto + 1) + '°'), el('p', {}, r.p + ' puntos'),
+    return el('div', { class: 'pant medio' }, colgar((puesto + 1) + '°', puesto ? miColor() : COLOR[1]),
+      el('h1', { class: 't' }, fin ? (puesto ? '¡Buen juego, ' + soy.n + '!' : '¡Ganaste la trivia!') : puesto ? 'Vas en el puesto ' + (puesto + 1) : '¡Vas primero!'),
+      el('div', { class: 't', style: 'font-size:30px;font-weight:800;color:var(--oro)' }, r.p + ' puntos'),
+      puesto && !fin ? el('p', {}, 'Estás a ' + (ranking[puesto - 1].p - r.p) + ' de ' + ranking[puesto - 1].n) : null,
       el('div', { class: 'hueco' }), linkForm());
   }
-  return el('div', { class: 'pant' }, estrella(36), el('h1', { class: 't' }, '¡Ya estás adentro, ' + soy.n + '!'),
-    el('p', {}, 'Dejá esta pantalla abierta. La próxima pregunta aparece acá sola.'),
+  return el('div', { class: 'pant medio' }, colgar(inicial(soy.n), miColor()), el('h1', { class: 't' }, '¡Ya estás adentro, ' + soy.n + '!'),
+    el('p', {}, 'Buscá tu adorno en la tele y dejá esta pantalla abierta. La pregunta aparece sola.'),
     el('div', { class: 'hueco' }), linkForm());
 }
 function pantPregunta() {
   const q = estado.pregunta;
   const bola = el('div', { class: 'bola' }, String(quedan()));
+  const resto = () => Math.max(0, Math.min(100, (estado.inicio + estado.dur * 1000 - ahora()) / estado.dur / 10)) + '%';
+  const tira = el('span', { style: 'width:' + resto() });
   const pie = el('p', { style: 'text-align:center', role: 'status' });
   const cerrada = () => ahora() > estado.inicio + estado.dur * 1000;
   const elegida = mia ? mia.o : enviando !== false ? enviando : null;
   const botones = q.op.map((t, i) => el('button', { class: 'op' + (elegida === i ? ' elegida' : ''), type: 'button', disabled: elegida != null || cerrada(), onclick: () => responder(i) }, el('b', {}, LETRAS[i]), el('span', {}, t)));
   pie.textContent = mia ? 'Respondiste en ' + seg(Math.max(0, mia.t - estado.inicio)) + ' segundos' : enviando !== false ? 'Enviando…' : cerrada() ? 'Se terminó el tiempo' : 'Cuanto más rápido, más puntos';
   tick = setInterval(() => {
-    bola.textContent = quedan();
+    bola.textContent = quedan(); tira.style.width = resto();
     if (cerrada() && elegida == null) { botones.forEach((b) => { b.disabled = true; }); pie.textContent = 'Se terminó el tiempo'; clearInterval(tick); }
   }, 200);
-  return el('div', { class: 'pant' },
+  return el('div', { class: 'pant', style: 'gap:20px' },
     el('div', { class: 'bola-c', 'aria-hidden': 'true' }, el('i'), el('em'), bola),
-    el('p', { style: 'padding-right:100px' }, 'Etapa ' + q.etapa + ' · Pregunta ' + q.n + ' de ' + q.de),
-    el('h1', { class: 't', style: 'font-size:32px;line-height:1.14;margin-top:36px' }, q.texto),
-    el('div', { style: 'display:flex;flex-direction:column;gap:14px' }, botones),
+    el('p', { style: 'padding-right:100px;font-size:16px' }, 'Etapa ' + q.etapa + ' · Pregunta ' + q.n + ' de ' + q.de),
+    el('h1', { class: 't', style: 'font-size:32px;line-height:1.14;margin-top:28px' }, q.texto),
+    el('div', { class: 'barra', 'aria-hidden': 'true' }, tira),
+    el('div', { style: 'display:flex;flex-direction:column;gap:12px' }, botones),
     el('div', { class: 'hueco' }), pie);
 }
 async function responder(i) {
@@ -261,7 +316,7 @@ function pantForm() {
   const volver = () => { form = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); pintarCelu(); };
   const repintar = () => { clavePintada = ''; pintarCelu(); };
   if (form.listo) {
-    return el('div', { class: 'pant' }, estrella(36), el('h1', { class: 't' }, 'Ahora pagá los $1.000'),
+    return el('div', { class: 'pant medio' }, colgar('$', COLOR[1], 92), el('h1', { class: 't' }, 'Ahora pagá los $1.000'),
       el('p', {}, 'Ya le llegó a Diego. Cuando confirme el pago, lo muestra en la tele.'),
       el('div', { class: 'hueco' }),
       el('a', { class: 'btn', href: PAGO, target: '_blank', rel: 'noopener', style: 'display:flex;align-items:center;justify-content:center;text-decoration:none' }, 'Pagar con Mercado Pago'),
@@ -323,6 +378,12 @@ let destacado = null, respondieron = 0, respClave = '', faseTv = '';
 
 function iniciarTele() {
   $('tele').hidden = false;
+  $('noel').innerHTML = trineo();
+  const bosque = document.querySelector('#escena .fondo > svg:last-child'), nieve = document.querySelector('.nieve');
+  for (const x of [-1920, 1920]) { // completa los costados si la ventana no es 16:9
+    const b = bosque.cloneNode(true); b.style.left = x + 'px'; bosque.after(b);
+    const n = nieve.cloneNode(true); n.style.left = x + 'px'; nieve.after(n);
+  }
   const medir = () => {
     const k = Math.min(innerWidth / 1920, innerHeight / 1080);
     $('escena').style.transform = 'scale(' + k + ') translate(-50%,-50%)';
@@ -343,7 +404,7 @@ function qr(ancla, lado) {
   c.innerHTML = '<svg role="img" aria-label="Código QR para entrar" width="' + lado + '" height="' + lado + '" viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges"><path fill="#0E3B26" d="' + d + '"/></svg>';
   return c;
 }
-const colgado = (alto, hijo) => el('div', { class: 'cuelga' }, el('i', { style: 'height:' + alto + 'px' }), el('em'), hijo);
+const colgado = (alto, hijo) => el('div', { class: 'cuelga' }, el('i', { style: 'margin-top:-600px;height:' + (alto + 600) + 'px' }), el('em'), hijo);
 
 function pintarTele() {
   const c = ['pregunta', 'espera', 'respuesta'].includes(estado.fase) ? estado.clave : '';
@@ -353,6 +414,7 @@ function pintarTele() {
     if (c) db.ref('respuestas/' + c).on('value', (s) => { respondieron = s.numChildren(); const e = $('cuantos'); if (e) e.textContent = textoCuantos(); });
   }
   const f = estado.fase || 'sala';
+  $('escena').className = f === 'sala' ? '' : f === 'pregunta' || f === 'espera' ? 'juego' : 'otra';
   if (f === 'sala') { if (faseTv !== 'sala' + dir()) { faseTv = 'sala' + dir(); clearInterval(tick); $('pt').replaceChildren(tvSala()); } adornos(); return; }
   const firma = JSON.stringify([f, estado.clave, estado.inicio, estado.correcta, estado.etapa, estado.premios, dir(), f === 'pregunta' || f === 'espera' ? 0 : ranking, f === 'destacado' ? destacado : 0]);
   if (firma === faseTv) { const e = $('cuantos'); if (e) e.textContent = textoCuantos(); return; }
@@ -360,17 +422,57 @@ function pintarTele() {
   const v = { pregunta: tvPregunta, espera: tvPregunta, respuesta: tvPregunta, ranking: tvRanking, etapa: tvGanador, campeon: tvGanador, invitacion: tvInvitacion, destacado: tvDestacado }[f];
   $('pt').replaceChildren(v ? v() : tvRanking());
 }
+// Dibujos navideños
+function reno(x, y, guia) {
+  return '<g transform="translate(' + x + ' ' + y + ')" stroke-linecap="round" stroke-linejoin="round"><g stroke="#8A5A35" stroke-width="7" fill="none"><path d="M-24 10L-46 30L-62 26M-16 14L-30 40L-46 42M22 12L46 24L60 14M28 8L54 8L66 -4"/></g>' +
+    '<path d="M-38 -6Q-48 -18 -50 -8Q-48 2 -36 2z" fill="#FFF8EC"/><ellipse rx="40" ry="19" fill="#B57F50"/><path d="M18 -10Q34 -26 38 -48L56 -42Q52 -14 34 8z" fill="#B57F50"/><path d="M36 -52Q48 -66 62 -52L80 -42Q82 -32 70 -33L48 -36Q36 -40 36 -52z" fill="#B57F50"/><path d="M38 -54L26 -62L36 -46z" fill="#8A5A35"/>' +
+    '<path d="M46 -58Q36 -76 40 -92M41 -78L28 -86M52 -59Q54 -78 66 -88M56 -74L70 -72" stroke="#E4C79B" stroke-width="4.5" fill="none"/><circle cx="58" cy="-48" r="2.8" fill="#2A160C"/><circle cx="80" cy="-39" r="' + (guia ? 7 : 4.5) + '" fill="' + (guia ? '#FF3B47' : '#2A160C') + '"/><path d="M34 -22L54 -14" stroke="#C8283A" stroke-width="7"/><circle cx="44" cy="-10" r="4.5" fill="#F2C14E"/></g>';
+}
+function trineo() {
+  let chispas = '';
+  [[-30, 150, 5], [-70, 120, 4], [-110, 165, 6], [-150, 135, 4], [-195, 160, 5], [-240, 130, 3], [-285, 168, 4]].forEach(([x, y, r]) => { chispas += '<circle class="luz" style="animation-delay:' + (x % 7) / 5 + 's" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#F2C14E"/>'; });
+  return '<svg viewBox="0 0 760 240" width="760" height="240" aria-hidden="true">' + chispas +
+    '<path d="M212 98Q300 128 404 104T524 92T642 80" stroke="#F2C14E" stroke-width="3" fill="none"/>' + reno(372, 130) + reno(494, 118) + reno(616, 106, true) +
+    '<path d="M48 124Q30 44 92 38Q146 44 128 124z" fill="#9A6A3A"/><path d="M76 44Q92 30 110 45L104 56H82z" fill="#7C522B"/><rect x="96" y="22" width="26" height="24" rx="3" fill="#3DA35D"/><path d="M109 22V46M96 34H122" stroke="#FFF8EC" stroke-width="4"/>' +
+    '<path d="M128 132Q122 76 160 72Q200 76 198 132z" fill="#D9303F"/><path d="M126 116H200" stroke="#2A160C" stroke-width="9"/><rect x="156" y="110" width="15" height="13" rx="2" fill="none" stroke="#F2C14E" stroke-width="4"/>' +
+    '<path d="M172 90L212 98" stroke="#D9303F" stroke-width="17" stroke-linecap="round"/><circle cx="215" cy="99" r="9" fill="#FFF8EC"/>' +
+    '<circle cx="166" cy="54" r="19" fill="#F0C39A"/><path d="M147 54Q146 92 170 92Q192 88 186 58Q176 66 166 60Q156 64 147 54z" fill="#FFF8EC"/><circle cx="184" cy="55" r="5" fill="#E59A7C"/><circle cx="174" cy="48" r="2.6" fill="#2A160C"/>' +
+    '<path d="M146 42Q152 8 120 14Q112 16 112 24Q132 18 134 44z" fill="#D9303F"/><path d="M146 40Q150 10 176 24Q188 32 187 42z" fill="#D9303F"/><rect x="142" y="36" width="50" height="11" rx="5.5" fill="#FFF8EC"/><circle cx="112" cy="26" r="8.5" fill="#FFF8EC"/>' +
+    '<path d="M36 100Q22 62 56 70Q66 76 72 118H204Q232 118 238 82Q256 78 258 96Q256 172 196 178H88Q42 174 36 100z" fill="#B71F30"/><path d="M50 134Q60 160 92 162H192Q228 160 240 128" stroke="#F2C14E" stroke-width="5" fill="none"/>' +
+    '<path d="M84 178V204M190 178V204M44 206H236Q276 206 270 170" stroke="#F2C14E" stroke-width="7" fill="none" stroke-linecap="round"/></svg>';
+}
+const DIBUJOS = {
+  estrella: '<path d="M50 4l13 30 33 3-25 22 8 33-29-18-29 18 8-33L4 37l33-3z" fill="#F2C14E"/>',
+  copo: '<g stroke="#FFF8EC" stroke-width="6" stroke-linecap="round" fill="none"><path d="M50 6V94M12 28L88 72M12 72L88 28M38 14l12 11 12-11M38 86l12-11 12 11M12 44l15-7-2-17M88 56l-15 7 2 17M12 56l15 7-2 17M88 44l-15-7 2-17"/></g>',
+  baston: '<path d="M38 96V36Q38 14 58 14T78 36" stroke="#FFF8EC" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M38 90V36Q38 14 58 14T78 36" stroke="#D9303F" stroke-width="17" fill="none" stroke-dasharray="11 13"/>',
+  campana: '<circle cx="50" cy="86" r="9" fill="#B71F30"/><path d="M50 10Q78 14 78 50Q78 68 90 80H10Q22 68 22 50Q22 14 50 10z" fill="#F2C14E"/><path d="M50 22L26 6Q16 16 26 26zM50 22L74 6Q84 16 74 26z" fill="#D9303F"/><circle cx="50" cy="20" r="8" fill="#B71F30"/>',
+  media: '<path d="M34 22H72V58Q72 72 60 78L38 92Q20 98 16 84Q14 74 26 68L34 62z" fill="#D9303F"/><path d="M24 74Q16 78 17 86Q22 96 36 92z" fill="#FFF8EC"/><rect x="28" y="8" width="50" height="19" rx="8" fill="#FFF8EC"/>',
+  regalo: '<rect x="14" y="40" width="72" height="54" rx="5" fill="#C8283A"/><rect x="8" y="28" width="84" height="18" rx="5" fill="#D9303F"/><path d="M50 28V94" stroke="#F2C14E" stroke-width="12"/><path d="M50 28Q22 24 26 10Q40 2 50 28Q60 2 74 10Q78 24 50 28z" fill="none" stroke="#F2C14E" stroke-width="7"/>'
+};
+function colgante(cual, x, largo, lado) {
+  const d = el('div', { class: 'col', 'aria-hidden': 'true', style: 'left:' + (x - 80) + 'px;animation-delay:-' + (x % 5) + 's' }, el('i', { style: 'height:' + (largo + 600) + 'px' }));
+  d.insertAdjacentHTML('beforeend', '<svg width="' + lado + '" height="' + lado + '" viewBox="0 0 100 100" style="display:block;margin-top:-5px">' + DIBUJOS[cual] + '</svg>');
+  return d;
+}
 function tvSala() {
-  const corta = dir().replace(/^https?:\/\//, '').replace(/\/$/, '');
-  const guia = el('div', { style: 'position:absolute;left:0;top:690px' });
-  guia.innerHTML = '<svg aria-hidden="true" width="1920" height="80" fill="none" style="display:block"><path d="M0 2Q960 122 1920 2" stroke="#F2C14E" stroke-width="4"/></svg>';
+  const guia = el('div', { style: 'position:absolute;left:0;top:690px', 'aria-hidden': 'true' });
+  let luces = '';
+  for (let i = 0; i <= 20; i++) {
+    const x = 40 + i * 92, t = x / 1920;
+    luces += '<circle class="luz" style="animation-delay:-' + (i * .7 % 3.6).toFixed(1) + 's" cx="' + x + '" cy="' + (8 + 240 * t * (1 - t)).toFixed(1) + '" r="9" fill="' + ['#F2C14E', '#FF5A62', '#FFF8EC', '#5CCB85'][i % 4] + '"/>';
+  }
+  guia.innerHTML = '<svg width="1920" height="90" fill="none" style="display:block;overflow:visible"><path d="M-1920 2Q-960 122 0 2Q960 122 1920 2Q2880 122 3840 2" stroke="#F2C14E" stroke-width="4"/>' + luces + '</svg>';
+  const codigo = qr('', 366); codigo.style.padding = '28px'; codigo.style.borderRadius = '30px'; codigo.style.marginTop = '18px';
+  if (!dir()) codigo.style.width = codigo.style.height = '422px';
   return el('div', {},
-    el('div', { style: 'position:absolute;left:112px;top:76px;width:1060px;display:flex;flex-direction:column;gap:22px' },
-      el('div', { style: 'display:flex;align-items:center;gap:24px' }, estrella(48), el('h1', { class: 't', style: 'font-weight:600;font-size:48px;line-height:1' }, 'Trivia Navideña')),
-      el('div', { class: 't', style: 'font-weight:800;font-size:208px;line-height:.95;color:var(--oro);margin-top:14px' }, '¡Sumate!'),
-      el('div', { class: 't', style: 'font-weight:600;font-size:84px;line-height:1.05' }, 'En breve arrancamos'),
-      el('div', { style: 'font-size:38px;line-height:1.35;color:var(--suave);margin-top:8px' }, 'Escaneá el QR y poné tu nombre', el('br'), corta ? 'o entrá a ' + corta : '')),
-    colgado(44, qr('', 480)), guia, el('div', { id: 'adornos' }));
+    colgante('estrella', 120, 130, 120), colgante('baston', 290, 250, 120), colgante('copo', 440, 60, 100),
+    colgante('campana', 1480, 70, 110), colgante('media', 1630, 230, 130), colgante('regalo', 1800, 110, 120),
+    guia,
+    el('div', { style: 'position:absolute;left:0;right:0;top:18px;display:flex;flex-direction:column;align-items:center;text-align:center' },
+      el('div', { class: 't', style: 'font-weight:800;font-size:146px;line-height:.98;color:var(--oro);margin-bottom:16px' }, '¡Sumate!'),
+      el('h1', { class: 't', style: 'font-weight:600;font-size:50px;line-height:1.15' }, 'Trivia Navideña, en breve arrancamos'),
+      el('div', { style: 'font-size:34px;line-height:1.3;color:var(--suave);margin-top:4px' }, 'Escaneá el QR y poné tu nombre'), codigo),
+    el('div', { id: 'adornos' }));
 }
 const ORDEN = [4, 7, 1, 9, 2, 5, 8, 0, 3, 6];
 const COLOR = [['#C8283A', '#FFF8EC'], ['#F2C14E', '#0E3B26'], ['#FFF8EC', '#0E3B26']];
@@ -445,7 +547,7 @@ function tvInvitacion() {
 function tvDestacado() {
   const d = destacado || {}, m = d.m || '';
   const foto = fotoOk(d.f) ? el('div', { style: 'align-self:flex-start;margin-top:-88px;display:flex;flex-direction:column;align-items:center;flex-shrink:0' },
-    el('div', { style: 'width:4px;height:84px;background:var(--oro)' }), el('div', { style: 'width:52px;height:26px;background:var(--oro);border-radius:6px 6px 0 0' }),
+    el('div', { style: 'width:4px;margin-top:-600px;height:684px;background:var(--oro)' }), el('div', { style: 'width:52px;height:26px;background:var(--oro);border-radius:6px 6px 0 0' }),
     el('div', { class: 'polaroid' }, el('img', { src: d.f, alt: 'Foto de ' + d.n }))) : null;
   const tam = foto ? (m.length > 45 ? 78 : 104) : (m.length > 45 ? 120 : 160);
   return el('div', { class: 'tv', style: 'flex-direction:row;align-items:center;gap:120px;justify-content:flex-start' }, foto,

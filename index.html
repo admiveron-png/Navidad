@@ -141,7 +141,7 @@ textarea{width:100%;height:150px;resize:none;border:2px solid var(--borde);borde
 <script>
 'use strict';
 const BASE = 'https://navidad-73693-default-rtdb.firebaseio.com';
-const PAGO = 'https://mpago.la/1Cu6seT';
+const EN_TELE = 60; // segundos que dura cada foto o mensaje en la tele
 const LETRAS = ['A', 'B', 'C', 'D'];
 const $ = (id) => document.getElementById(id);
 
@@ -316,17 +316,16 @@ function pantForm() {
   const volver = () => { form = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); pintarCelu(); };
   const repintar = () => { clavePintada = ''; pintarCelu(); };
   if (form.listo) {
-    return el('div', { class: 'pant medio' }, colgar('$', COLOR[1], 92), el('h1', { class: 't' }, 'Ahora pagá los $1.000'),
-      el('p', {}, 'Ya le llegó a Diego. Cuando confirme el pago, lo muestra en la tele.'),
+    return el('div', { class: 'pant medio' }, colgar(estrella(92), COLOR[0]), el('h1', { class: 't' }, '¡Ya se lo mandamos a Diego!'),
+      el('p', {}, 'Dale los $1.000 y, cuando lo acepte, salís un minuto en la tele.'),
       el('div', { class: 'hueco' }),
-      el('a', { class: 'btn', href: PAGO, target: '_blank', rel: 'noopener', style: 'display:flex;align-items:center;justify-content:center;text-decoration:none' }, 'Pagar con Mercado Pago'),
-      el('button', { class: 'link', type: 'button', onclick: volver }, 'Volver al juego'));
+      el('button', { class: 'btn', type: 'button', onclick: volver }, 'Volver al juego'));
   }
   const aviso = el('p', { class: 'aviso', role: 'status' }, form.aviso || '');
   const nombre = (jugadores[yo] && jugadores[yo].n) || '';
   const inpN = nombre ? null : el('input', { class: 'linea', id: 'quien', maxlength: 14, autocomplete: 'off', value: form.nombre || leer('trivia_nombre'), oninput: (e) => { form.nombre = e.target.value; } });
   const tab = (k, t) => el('button', { type: 'button', 'aria-pressed': String(form.tipo === k), onclick: () => { form.tipo = k; form.aviso = ''; repintar(); } }, t);
-  const btn = el('button', { class: 'btn', type: 'button', onclick: enviar }, 'Seguir y pagar $1.000');
+  const btn = el('button', { class: 'btn', type: 'button', onclick: enviar }, 'Enviar');
   const archivo = el('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async (e) => {
     const a = e.target.files[0]; if (!a) return;
     try { form.foto = await achicar(a); form.aviso = ''; } catch (err) { form.aviso = 'No pudimos abrir esa foto. Probá con otra.'; }
@@ -344,11 +343,11 @@ function pantForm() {
     const d = { n, m, t: TS };
     if (form.tipo === 'foto') d.f = form.foto;
     try { await db.ref('pedidos').push(d); form = { listo: true }; repintar(); }
-    catch (e) { aviso.textContent = 'No se pudo enviar. Probá de nuevo.'; btn.disabled = false; btn.textContent = 'Seguir y pagar $1.000'; }
+    catch (e) { aviso.textContent = 'No se pudo enviar. Probá de nuevo.'; btn.disabled = false; btn.textContent = 'Enviar'; }
   }
   return el('div', { class: 'pant' },
     el('h1', { class: 't' }, 'Aparecé en la tele'),
-    el('p', {}, 'Tu foto o tu mensaje en pantalla grande por ', el('b', { style: 'color:var(--oro)' }, '$1.000')),
+    el('p', {}, 'Tu foto o tu mensaje, un minuto en pantalla grande por ', el('b', { style: 'color:var(--oro)' }, '$1.000')),
     inpN ? el('div', {}, el('label', { for: 'quien' }, 'Tu nombre'), inpN) : null,
     el('div', { class: 'tabs' }, tab('mensaje', 'Mensaje'), tab('foto', 'Foto')),
     form.tipo === 'foto' ? el('div', {}, archivo, el('button', { class: 'foto', type: 'button', onclick: () => archivo.click() }, form.foto ? el('img', { src: form.foto, alt: 'Tu foto' }) : 'Sacar o elegir una foto')) : null,
@@ -406,7 +405,15 @@ function qr(ancla, lado) {
 }
 const colgado = (alto, hijo) => el('div', { class: 'cuelga' }, el('i', { style: 'margin-top:-600px;height:' + (alto + 600) + 'px' }), el('em'), hijo);
 
+let finDestacado = 0;
 function pintarTele() {
+  // La foto o el mensaje dura un minuto y la tele vuelve sola a lo que estaba mostrando
+  clearTimeout(finDestacado);
+  if (estado.fase === 'destacado' && estado.desde) {
+    const falta = estado.desde + EN_TELE * 1000 - ahora();
+    if (falta <= 0) estado = Object.assign({}, estado, { fase: estado.volver || 'sala' });
+    else finDestacado = setTimeout(pintarTele, falta + 30);
+  }
   const c = ['pregunta', 'espera', 'respuesta'].includes(estado.fase) ? estado.clave : '';
   if (c !== respClave) {
     if (respClave) db.ref('respuestas/' + respClave).off();
@@ -541,7 +548,7 @@ function tvInvitacion() {
   return el('div', {},
     el('div', { style: 'position:absolute;left:112px;top:0;bottom:0;width:960px;display:flex;flex-direction:column;justify-content:center;gap:56px' },
       el('div', { style: 'display:flex;flex-direction:column;gap:24px' }, el('h1', { class: 't', style: 'font-weight:800;font-size:148px;line-height:.98;color:var(--oro)' }, 'Aparecé en la tele'), el('div', { class: 't', style: 'font-weight:600;font-size:66px;line-height:1.1;white-space:nowrap' }, 'Tu foto o mensaje por $1.000')),
-      el('div', { class: 'pasos' }, paso('1', 'Escaneá el QR'), paso('2', 'Elegí tu foto o escribí'), paso('3', 'Pagá con Mercado Pago'))),
+      el('div', { class: 'pasos' }, paso('1', 'Escaneá el QR'), paso('2', 'Elegí tu foto o escribí'), paso('3', 'Salís un minuto en la tele'))),
     colgado(176, qr('#foto', 540)));
 }
 function tvDestacado() {

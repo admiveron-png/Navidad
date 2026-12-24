@@ -269,6 +269,10 @@ function pantJuego(soy) {
       mia ? el('p', {}, 'Respondiste en ' + seg(Math.max(0, mia.t - estado.inicio)) + ' segundos') : null,
       el('div', { class: 'hueco' }), el('p', {}, 'Mirá la tele'));
   }
+  if (f === 'sorpresa' && estado.sorpresa && estado.sorpresa.id === yo) {
+    return el('div', { class: 'pant medio' }, colgar(estrella(92), COLOR[0]), el('h1', { class: 't' }, '¡Ganaste un premio sorpresa!'),
+      el('p', {}, 'Vas primero en el ranking. Pedile tu premio a Diego.'), el('div', { class: 'hueco' }), linkForm());
+  }
   if (r && f !== 'sala') {
     const fin = f === 'campeon';
     return el('div', { class: 'pant medio' }, colgar((puesto + 1) + '°', puesto ? miColor() : COLOR[1]),
@@ -396,7 +400,7 @@ function iniciarTele() {
 }
 function qr(ancla, lado) {
   if (!dir()) return el('div', { class: 'qr', style: 'color:var(--verde);font-size:36px;font-weight:600;line-height:1.35;display:flex;align-items:center;text-align:center;width:' + (lado + 88) + 'px;height:' + (lado + 88) + 'px' }, 'Falta guardar la dirección de la página en el panel de administración');
-  const q = qrcode(0, 'M'); q.addData(dir() + ancla); q.make();
+  const q = qrcode(0, 'M'); q.addData(dir() + '?v=6' + ancla); // el número evita que el celu abra una versión vieja guardada q.make();
   const n = q.getModuleCount(); let d = '';
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += 'M' + x + ' ' + y + 'h1v1h-1z';
   const c = el('div', { class: 'qr' });
@@ -423,10 +427,10 @@ function pintarTele() {
   const f = estado.fase || 'sala';
   $('escena').className = f === 'sala' ? '' : f === 'pregunta' || f === 'espera' ? 'juego' : 'otra';
   if (f === 'sala') { if (faseTv !== 'sala' + dir()) { faseTv = 'sala' + dir(); clearInterval(tick); $('pt').replaceChildren(tvSala()); } adornos(); return; }
-  const firma = JSON.stringify([f, estado.clave, estado.inicio, estado.correcta, estado.etapa, estado.premios, dir(), f === 'pregunta' || f === 'espera' ? 0 : ranking, f === 'destacado' ? destacado : 0]);
+  const firma = JSON.stringify([f, estado.clave, estado.inicio, estado.correcta, estado.etapa, estado.premios, estado.sorpresa, dir(), f === 'pregunta' || f === 'espera' ? 0 : ranking, f === 'destacado' ? destacado : 0]);
   if (firma === faseTv) { const e = $('cuantos'); if (e) e.textContent = textoCuantos(); return; }
   faseTv = firma; clearInterval(tick);
-  const v = { pregunta: tvPregunta, espera: tvPregunta, respuesta: tvPregunta, ranking: tvRanking, etapa: tvGanador, campeon: tvGanador, invitacion: tvInvitacion, destacado: tvDestacado }[f];
+  const v = { pregunta: tvPregunta, espera: tvPregunta, respuesta: tvPregunta, ranking: tvRanking, etapa: tvGanador, campeon: tvGanador, invitacion: tvInvitacion, destacado: tvDestacado, sorpresa: tvSorpresa }[f];
   $('pt').replaceChildren(v ? v() : tvRanking());
 }
 // Dibujos navideños
@@ -538,10 +542,19 @@ function tvGanador() {
   return el('div', { class: 'tv', style: 'justify-content:center;align-items:center;text-align:center;gap:36px' },
     estrella(gral ? 180 : 120),
     el('h1', { class: 't', style: 'font-weight:600;font-size:72px;line-height:1.1' }, gral ? 'Campeón de la trivia' : 'Ganó la etapa ' + estado.etapa),
-    el('div', { class: 't', style: 'font-weight:800;font-size:230px;line-height:.95;color:var(--oro)' }, g ? g.n : '—'),
+    el('div', { class: 't', style: 'font-weight:800;font-size:' + (g && g.n.length > 9 ? 170 : 230) + 'px;line-height:1;white-space:nowrap;color:var(--oro)' }, g ? g.n : '—'),
     el('div', { class: 's', style: 'font-size:48px' }, g ? g[k] + ' puntos' : ''),
     premioTxt(gral ? 'gral' : 'e' + estado.etapa),
     gral && orden[1] ? el('div', { class: 's' }, '2° ', el('b', {}, orden[1].n), orden[2] ? '  ·  3° ' : '', orden[2] ? el('b', {}, orden[2].n) : '') : null);
+}
+function tvSorpresa() {
+  const x = estado.sorpresa || {};
+  const regalo = el('div', { 'aria-hidden': 'true', style: 'height:230px' });
+  regalo.innerHTML = '<svg width="230" height="230" viewBox="0 0 100 100">' + DIBUJOS.regalo + '</svg>';
+  return el('div', { class: 'tv', style: 'justify-content:center;align-items:center;text-align:center;gap:34px' },
+    regalo, el('h1', { class: 't', style: 'font-weight:600;font-size:76px;line-height:1.1' }, 'Premio sorpresa para'),
+    el('div', { class: 't', style: 'font-weight:800;font-size:' + ((x.n || '').length > 9 ? 170 : 230) + 'px;line-height:1;white-space:nowrap;color:var(--oro)' }, x.n || ''),
+    el('div', { class: 's', style: 'font-size:46px' }, 'Primero en el ranking con ' + (x.p || 0) + ' puntos'));
 }
 function tvInvitacion() {
   const paso = (n, t) => el('div', {}, el('b', {}, n), t);

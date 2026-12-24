@@ -141,7 +141,7 @@ textarea{width:100%;height:150px;resize:none;border:2px solid var(--borde);borde
 <script>
 'use strict';
 const BASE = 'https://navidad-73693-default-rtdb.firebaseio.com';
-const EN_TELE = 60; // segundos que dura cada foto o mensaje en la tele
+const EN_TELE = 30; // segundos que dura cada foto o mensaje en la tele
 const LETRAS = ['A', 'B', 'C', 'D'];
 const $ = (id) => document.getElementById(id);
 
@@ -188,8 +188,8 @@ function iniciarCelu() {
   $('celu').hidden = false; decorar();
   yo = leer('trivia_id');
   if (!/^[\w-]{10,40}$/.test(yo)) { yo = db.ref('jugadores').push().key; guardar('trivia_id', yo); }
-  if (location.hash === '#foto') form = { tipo: 'mensaje', texto: '', foto: '' };
-  addEventListener('hashchange', () => { if (location.hash === '#foto' && !form) { form = { tipo: 'mensaje', texto: '', foto: '' }; cambio(); } });
+  if (location.hash === '#foto') form = { tipo: 'foto', texto: '', foto: '' };
+  addEventListener('hashchange', () => { if (location.hash === '#foto' && !form) { form = { tipo: 'foto', texto: '', foto: '' }; cambio(); } });
   document.addEventListener('visibilitychange', despierto);
 }
 let candado = null;
@@ -252,7 +252,7 @@ function pantIngreso() {
 }
 
 function linkForm() {
-  return el('button', { class: 'link', type: 'button', onclick: () => { form = { tipo: 'mensaje', texto: '', foto: '' }; pintarCelu(); } }, 'Aparecé en la tele por $1.000');
+  return el('button', { class: 'link', type: 'button', onclick: () => { form = { tipo: 'foto', texto: '', foto: '' }; pintarCelu(); } }, 'Aparecé en la tele');
 }
 function pantJuego(soy) {
   const f = estado.fase;
@@ -317,7 +317,7 @@ function pantForm() {
   const repintar = () => { clavePintada = ''; pintarCelu(); };
   if (form.listo) {
     return el('div', { class: 'pant medio' }, colgar(estrella(92), COLOR[0]), el('h1', { class: 't' }, '¡Ya se lo mandamos a Diego!'),
-      el('p', {}, 'Dale los $1.000 y, cuando lo acepte, salís un minuto en la tele.'),
+      el('p', {}, 'Cuando lo acepte, aparece 30 segundos en la tele.'),
       el('div', { class: 'hueco' }),
       el('button', { class: 'btn', type: 'button', onclick: volver }, 'Volver al juego'));
   }
@@ -347,9 +347,9 @@ function pantForm() {
   }
   return el('div', { class: 'pant' },
     el('h1', { class: 't' }, 'Aparecé en la tele'),
-    el('p', {}, 'Tu foto o tu mensaje, un minuto en pantalla grande por ', el('b', { style: 'color:var(--oro)' }, '$1.000')),
+    el('p', {}, 'Mandá tu imagen y aparece ', el('b', { style: 'color:var(--oro)' }, '30 segundos'), ' en pantalla'),
     inpN ? el('div', {}, el('label', { for: 'quien' }, 'Tu nombre'), inpN) : null,
-    el('div', { class: 'tabs' }, tab('mensaje', 'Mensaje'), tab('foto', 'Foto')),
+    el('div', { class: 'tabs' }, tab('foto', 'Foto'), tab('mensaje', 'Mensaje')),
     form.tipo === 'foto' ? el('div', {}, archivo, el('button', { class: 'foto', type: 'button', onclick: () => archivo.click() }, form.foto ? el('img', { src: form.foto, alt: 'Tu foto' }) : 'Sacar o elegir una foto')) : null,
     el('div', { style: 'display:flex;flex-direction:column;gap:8px' }, el('label', { for: 'msj' }, form.tipo === 'foto' ? 'Un mensaje, si querés' : 'Tu mensaje, hasta 80 letras'), texto),
     el('div', { class: 'hueco' }), aviso, btn,
@@ -407,7 +407,7 @@ const colgado = (alto, hijo) => el('div', { class: 'cuelga' }, el('i', { style: 
 
 let finDestacado = 0;
 function pintarTele() {
-  // La foto o el mensaje dura un minuto y la tele vuelve sola a lo que estaba mostrando
+  // La foto o el mensaje dura 30 segundos y la tele vuelve sola a lo que estaba mostrando
   clearTimeout(finDestacado);
   if (estado.fase === 'destacado' && estado.desde) {
     const falta = estado.desde + EN_TELE * 1000 - ahora();
@@ -547,8 +547,8 @@ function tvInvitacion() {
   const paso = (n, t) => el('div', {}, el('b', {}, n), t);
   return el('div', {},
     el('div', { style: 'position:absolute;left:112px;top:0;bottom:0;width:960px;display:flex;flex-direction:column;justify-content:center;gap:56px' },
-      el('div', { style: 'display:flex;flex-direction:column;gap:24px' }, el('h1', { class: 't', style: 'font-weight:800;font-size:148px;line-height:.98;color:var(--oro)' }, 'Aparecé en la tele'), el('div', { class: 't', style: 'font-weight:600;font-size:66px;line-height:1.1;white-space:nowrap' }, 'Tu foto o mensaje por $1.000')),
-      el('div', { class: 'pasos' }, paso('1', 'Escaneá el QR'), paso('2', 'Elegí tu foto o escribí'), paso('3', 'Salís un minuto en la tele'))),
+      el('div', { style: 'display:flex;flex-direction:column;gap:24px' }, el('h1', { class: 't', style: 'font-weight:800;font-size:148px;line-height:.98;color:var(--oro)' }, 'Aparecé en la tele'), el('div', { class: 't', style: 'font-weight:600;font-size:58px;line-height:1.1;white-space:nowrap' }, 'Tu imagen, 30 segundos en pantalla')),
+      el('div', { class: 'pasos' }, paso('1', 'Escaneá el QR'), paso('2', 'Elegí tu foto'), paso('3', 'Mirate en la tele'))),
     colgado(176, qr('#foto', 540)));
 }
 function tvDestacado() {
